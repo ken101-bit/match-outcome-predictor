@@ -1,104 +1,134 @@
-# Match Outcome Predictor V1
+# Match Outcome Predictor
 
-A machine learning project that predicts the probability of a
-player winning a match based on pre-match player ratings.
+A machine learning system built from scratch in Python to predict competitive match outcomes using logistic regression, without external machine learning libraries.
 
-The model implements logistic regression from scratch in Python,
-without relying on external machine learning libraries.
+## Version 2.0
+
+V2 expands the original single-feature prediction model into a modular, multi-feature machine learning system with automated training, performance evaluation, and unit testing.
 
 ## Features
 
-- Binary classification using logistic regression
-- Rating-based feature engineering
-- Sigmoid probability function
+- Multivariate logistic regression
+- Synthetic dataset generation
+- Feature normalization
+- Sigmoid activation
 - Binary cross-entropy loss
 - Stochastic gradient descent
-- Separate training and testing datasets
-- Interactive match predictions
-- Input validation and error handling
+- Automated training and testing
+- Confusion matrix
+- Precision, recall, and F1 score
+- Classification threshold analysis
+- Reproducible dataset generation
+- Automated unit testing
 
-## Technologies
+## Architecture
 
-- Python 3
-- Python Standard Library
-- Git and GitHub
+```text
+Synthetic Dataset
+       |
+Feature Extraction
+       |
+Weighted Score + Bias
+       |
+Sigmoid Activation
+       |
+Outcome Probability
+       |
+Loss Calculation
+       |
+Gradient Descent
+       |
+Parameter Updates
+```
 
-## Model Architecture
+## Input Features
 
-Player Ratings → Feature Scaling → Learned Weight
-→ Sigmoid Function → Win Probability
-
-The model learns a single weight by minimizing prediction loss
-through repeated gradient descent updates.
-
-## Training Configuration
-
-| Parameter | Value |
-|---|---:|
-| Training samples | 20 |
-| Testing samples | 10 |
-| Epochs | 1000 |
-| Learning rate | 0.1 |
-| Initial weight | 0.0 |
-| Final learned weight | 2.4615 |
+| Feature | Description |
+|---|---|
+| Rating | Relative player skill |
+| Win Rate | Historical winning percentage |
+| Experience | Relative player experience |
 
 ## Model Performance
 
 | Metric | Result |
 |---|---:|
-| Baseline accuracy (test set) | 50% |
-| Baseline loss (test set) | 0.6931 |
-| Training accuracy | 80% |
-| Training loss | 0.4886 |
-| Testing accuracy | 90% |
-| Testing loss | 0.3416 |
+| Dataset Size | 1,000 matches |
+| Training Samples | 800 |
+| Testing Samples | 200 |
+| Training Epochs | 100 |
+| Parameter Updates | 80,000 |
+| Baseline Accuracy | 51.5% |
+| Training Accuracy | 79.0% |
+| Testing Accuracy | 74.0% |
+| Testing Loss | 0.4969 |
+| Precision | 77.42% |
+| Recall | 69.90% |
+| F1 Score | 73.47% |
 
-## Getting Started
+## Project Structure
 
-Python 3 is required. No external dependencies are needed.
+```text
+match-outcome-predictor/
+├── main.py
+├── model.py
+├── dataset.py
+├── test_model.py
+├── test_dataset.py
+├── legacy_v1.py
+├── vector_practice.py
+├── README.md
+└── .gitignore
+```
 
-Run the application from the project directory:
+## Running the Model
+
+Requires Python 3. No external machine learning dependencies are required.
 
 ```bash
 python main.py
 ```
 
-## Example Prediction
+## Running Automated Tests
 
-Input:
+```bash
+python -m unittest discover -v
+```
 
-- Player A rating: 1600
-- Player B rating: 1400
+The test suite covers model mathematics, prediction, parameter updates, training, evaluation, and dataset generation.
 
-Output:
+## Version History
 
-- Player A win probability: 77.40%
-- Player B win probability: 22.60%
-- Predicted winner: Player A
+### V1 — Logistic Regression Foundation
+
+- Single-feature logistic regression
+- Manual gradient descent
+- Basic synthetic training and testing data
+- Foundational probability prediction
+
+### V2 — Multivariate Machine Learning
+
+- Multiple input features
+- Modular architecture
+- Expanded synthetic dataset
+- Advanced performance metrics
+- Automated unit testing
 
 ## Limitations
 
-- Uses a small synthetic dataset.
-- Uses only player rating differences as an input feature.
-- Does not account for historical performance, fatigue,
-  playstyle, or other match conditions.
-- Testing accuracy does not establish real-world predictive
-  performance.
+- Training and testing data are synthetic.
+- Performance does not establish real-world predictive accuracy.
+- The current model uses linear decision boundaries.
+- Automated tests do not guarantee exhaustive coverage.
 
-## Development Roadmap
+## Future Development
 
-- [x] V1 — Logistic regression from scratch
-- [ ] V2 — Multiple input features and learned weights
-- [ ] V3 — Neural network implementation
-- [ ] V4 — Real-world dataset integration
-- [ ] V5 — Production deployment
-
-## Project Objective
-
-Develop a foundational understanding of machine learning
-mathematics, model optimization, classification, and evaluation
-by implementing core algorithms without external ML libraries.
+- V3: Neural networks from scratch
+- V4: Real-world dataset integration
+- V5: Production deployment and inference API
 
 ## Author
 
 Thien Tran
+
+Software Engineering Student | Machine Learning and Systems Development
