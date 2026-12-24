@@ -1,134 +1,54 @@
-# Match Outcome Predictor
+## V3 — Artificial Neural Network
 
-A machine learning system built from scratch in Python to predict competitive match outcomes using logistic regression, without external machine learning libraries.
+V3 extends the logistic regression model introduced in V2 into a fully connected neural network implemented from scratch in Python, without external machine learning libraries.
 
-## Version 2.0
+### Model Architecture
 
-V2 expands the original single-feature prediction model into a modular, multi-feature machine learning system with automated training, performance evaluation, and unit testing.
+- Input layer: 3 features
+- Hidden layer: 4 neurons
+- Output layer: 1 neuron
+- Activation function: Sigmoid
+- Loss function: Binary cross-entropy
+- Optimization: Stochastic gradient descent
+- Trainable parameters: 21 (16 weights and 5 biases)
 
-## Features
+### Core Implementations
 
-- Multivariate logistic regression
-- Synthetic dataset generation
-- Feature normalization
-- Sigmoid activation
-- Binary cross-entropy loss
-- Stochastic gradient descent
-- Automated training and testing
-- Confusion matrix
-- Precision, recall, and F1 score
-- Classification threshold analysis
-- Reproducible dataset generation
-- Automated unit testing
+- Random weight initialization
+- Dense neural network layers
+- Forward propagation
+- Backpropagation using the chain rule
+- Analytical gradient calculations
+- Numerical gradient verification
+- Automated parameter updates
+- Model training and evaluation
 
-## Architecture
+### Training Configuration
 
-```text
-Synthetic Dataset
-       |
-Feature Extraction
-       |
-Weighted Score + Bias
-       |
-Sigmoid Activation
-       |
-Outcome Probability
-       |
-Loss Calculation
-       |
-Gradient Descent
-       |
-Parameter Updates
-```
-
-## Input Features
-
-| Feature | Description |
-|---|---|
-| Rating | Relative player skill |
-| Win Rate | Historical winning percentage |
-| Experience | Relative player experience |
-
-## Model Performance
-
-| Metric | Result |
+| Configuration | Value |
 |---|---:|
-| Dataset Size | 1,000 matches |
-| Training Samples | 800 |
-| Testing Samples | 200 |
-| Training Epochs | 100 |
-| Parameter Updates | 80,000 |
-| Baseline Accuracy | 51.5% |
-| Training Accuracy | 79.0% |
-| Testing Accuracy | 74.0% |
-| Testing Loss | 0.4969 |
-| Precision | 77.42% |
-| Recall | 69.90% |
-| F1 Score | 73.47% |
+| Training samples | 800 |
+| Testing samples | 200 |
+| Epochs | 100 |
+| Learning rate | 0.1 |
+| Training iterations | 80,000 |
+| Individual parameter updates | 1,680,000 |
 
-## Project Structure
+### Performance Comparison
 
-```text
-match-outcome-predictor/
-├── main.py
-├── model.py
-├── dataset.py
-├── test_model.py
-├── test_dataset.py
-├── legacy_v1.py
-├── vector_practice.py
-├── README.md
-└── .gitignore
-```
+| Metric | V2 | V3 |
+|---|---:|---:|
+| Trainable parameters | 4 | 21 |
+| Training accuracy | 79.00% | 79.38% |
+| Testing accuracy | 74.00% | 74.00% |
+| Training loss | 0.4552 | 0.4479 |
+| Testing loss | 0.4969 | 0.5110 |
+| Cumulative automated tests | 17 | 28 |
 
-## Running the Model
+### Testing and Validation
 
-Requires Python 3. No external machine learning dependencies are required.
+The project contains 28 passing automated unit tests, covering dataset generation, logistic regression, neural network architecture, gradient calculations, numerical gradient verification, and training behavior.
 
-```bash
-python main.py
-```
+### Limitations
 
-## Running Automated Tests
-
-```bash
-python -m unittest discover -v
-```
-
-The test suite covers model mathematics, prediction, parameter updates, training, evaluation, and dataset generation.
-
-## Version History
-
-### V1 — Logistic Regression Foundation
-
-- Single-feature logistic regression
-- Manual gradient descent
-- Basic synthetic training and testing data
-- Foundational probability prediction
-
-### V2 — Multivariate Machine Learning
-
-- Multiple input features
-- Modular architecture
-- Expanded synthetic dataset
-- Advanced performance metrics
-- Automated unit testing
-
-## Limitations
-
-- Training and testing data are synthetic.
-- Performance does not establish real-world predictive accuracy.
-- The current model uses linear decision boundaries.
-- Automated tests do not guarantee exhaustive coverage.
-
-## Future Development
-
-- V3: Neural networks from scratch
-- V4: Real-world dataset integration
-- V5: Production deployment and inference API
-
-## Author
-
-Thien Tran
-
-Software Engineering Student | Machine Learning and Systems Development
+V3 introduces nonlinear modeling capabilities but does not outperform V2 on the current synthetic dataset. The dataset's underlying probability model
